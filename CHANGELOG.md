@@ -6,6 +6,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 ## [Sin publicar]
 
+### Cambiado
+
+- README: capturas de pantalla del panel.
+- `docs/publicar.md`: la etiqueta del release se crea con `git tag -a`, con mensaje.
+
 ## [1.0.0] - 2026-11-29
 
 Primera versión publicada.
