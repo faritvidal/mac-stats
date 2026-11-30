@@ -202,7 +202,7 @@ Los ajustes se guardan en las preferencias del sistema y se conservan al actuali
 | `Info.plist` | Metadatos del bundle, incluida la versión. |
 | `build.sh` | Instala, empaqueta, desinstala y diagnostica. |
 | `packaging/scripts/` | `preinstall` y `postinstall` del `.pkg`. |
-| `.github/workflows/release.yml` | Compila y publica el `.pkg` al subir una etiqueta. |
+| `.github/workflows/release.yml` | Con cada cambio en `main` sube la versión, actualiza el `CHANGELOG.md`, compila el `.pkg` y publica el release. |
 | `.github/rulesets/solo-owner-push.json` | Ruleset de GitHub que protege las ramas. |
 | `docs/` | Documentación detallada. |
 
