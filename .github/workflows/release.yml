@@ -1,0 +1,62 @@
+name: Release
+
+# Al subir una etiqueta vX.Y.Z se compila el .pkg y se publica un release.
+# Desde la pestaña Actions también se puede lanzar a mano para probar el
+# .pkg: en ese caso solo se sube como artefacto, sin crear release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pkg:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Versión
+        id: version
+        run: |
+          VERSION="$(./build.sh version)"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" != "v$VERSION" ]]; then
+            echo "::error::La etiqueta $GITHUB_REF_NAME no coincide con Info.plist ($VERSION)."
+            exit 1
+          fi
+
+      - name: Compilar el .pkg
+        run: ./build.sh pkg
+
+      - name: Subir artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: MacStats-${{ steps.version.outputs.version }}
+          path: dist/*
+
+      - name: Notas del CHANGELOG
+        if: github.ref_type == 'tag'
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          awk -v v="$VERSION" '
+            /^## \[/ { p = (index($0, "[" v "]") > 0); next }
+            p
+          ' CHANGELOG.md > notes.md
+          if [[ ! -s notes.md ]]; then
+            echo "::error::CHANGELOG.md no tiene una sección ## [$VERSION]."
+            exit 1
+          fi
+
+      - name: Publicar release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/MacStats-$VERSION.pkg" \
+            "dist/MacStats-$VERSION.pkg.sha256" \
+            --title "Mac Stats $VERSION" \
+            --notes-file notes.md

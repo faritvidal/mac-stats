@@ -1,0 +1,17 @@
+#!/bin/bash
+# Corre como root después de copiar la app. La abre en la sesión del usuario
+# que está frente a la Mac, para que el icono aparezca en la barra de menú.
+APP="/Applications/MacStats.app"
+TARGET="${3:-/}"
+
+[[ "$TARGET" == "/" ]] || exit 0
+[[ -d "$APP" ]] || exit 0
+
+user="$(stat -f %Su /dev/console 2>/dev/null || true)"
+if [[ -n "$user" && "$user" != "root" && "$user" != "loginwindow" ]]; then
+  uid="$(id -u "$user" 2>/dev/null || true)"
+  if [[ -n "$uid" ]]; then
+    launchctl asuser "$uid" sudo -u "$user" /usr/bin/open "$APP" >/dev/null 2>&1 || true
+  fi
+fi
+exit 0

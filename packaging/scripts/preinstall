@@ -1,0 +1,12 @@
+#!/bin/bash
+# Corre como root antes de copiar la app. Cierra la versión abierta y borra
+# la anterior para que no queden archivos viejos dentro del bundle.
+APP="/Applications/MacStats.app"
+TARGET="${3:-/}"
+
+pkill -x MacStats >/dev/null 2>&1 || true
+sleep 0.5
+if [[ "$TARGET" == "/" && -d "$APP" ]]; then
+  rm -rf "$APP"
+fi
+exit 0
