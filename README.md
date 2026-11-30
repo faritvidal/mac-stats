@@ -59,6 +59,13 @@
 
 ## Sobre el proyecto
 
+<p align="center">
+  <a href="images/screenshot.png"><img src="images/screenshot.png" alt="Panel de Mac Stats con procesador, memoria, GPU, disco, red, papelera y encendido" width="360"></a>
+  &nbsp;&nbsp;
+  <a href="images/screenshot2.png"><img src="images/screenshot2.png" alt="Panel de Mac Stats con el detalle de procesador y memoria abierto: carga, núcleos, presión e intercambio" width="354"></a>
+</p>
+<p align="center"><em>Panel compacto (izquierda) y con el detalle de procesador y memoria abierto (derecha).</em></p>
+
 Mac Stats vive en la barra de menú y no tiene ventana en el Dock. Al pulsar el icono se abre un panel oscuro con el estado del Mac. Se cierra al hacer clic afuera, con Escape o con el botón de cerrar; el pin lo deja fijo.
 
 La barra de menú resume CPU, memoria, disco y las velocidades de red. Cada indicador se puede ocultar por separado.
@@ -208,7 +215,7 @@ Los ajustes se guardan en las preferencias del sistema y se conservan al actuali
 - [x] CPU, memoria, GPU, disco, red, papelera, encendido y batería
 - [x] Indicadores configurables en la barra de menú
 - [x] Instalador `.pkg` universal y releases automáticos
-- [ ] Captura de pantalla en el README
+- [x] Capturas de pantalla en el README
 - [ ] Firmar y notarizar el `.pkg` para que Gatekeeper no lo bloquee
 
 Consulta los [issues abiertos](https://github.com/faritvidal/mac-stats/issues) para ver las funciones propuestas y los fallos conocidos.

@@ -16,7 +16,7 @@ Para mantenedores. Cada release de GitHub lleva el `.pkg` universal y su `.sha25
 4. Haz commit y sube la etiqueta:
 
    ```bash
-   git tag v1.1.0
+   git tag -a v1.1.0 -m "Mac Stats 1.1.0"
    git push origin v1.1.0
    ```
 
