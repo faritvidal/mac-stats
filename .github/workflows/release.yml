@@ -35,7 +35,7 @@ jobs:
     outputs:
       next: ${{ steps.version.outputs.next }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
@@ -102,7 +102,7 @@ jobs:
     if: ${{ always() && (github.event_name == 'workflow_dispatch' || (needs.version.result == 'success' && needs.version.outputs.next != '')) }}
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.version.outputs.next || github.ref }}
 
@@ -122,7 +122,7 @@ jobs:
         run: ./build.sh pkg
 
       - name: Subir artefacto
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: MacStats-${{ steps.version.outputs.version }}
           path: dist/*
