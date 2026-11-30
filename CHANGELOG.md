@@ -31,3 +31,4 @@ Primera versión publicada.
 - `build.sh install`: instala solo las Command Line Tools de Xcode si faltan, reinstala las que estén rotas y no cierra la app abierta hasta que la nueva compila bien.
 - `build.sh doctor`: diagnóstico de la Mac sin modificar nada.
 - `build.sh uninstall`: quita la app, el arranque al iniciar sesión y el recibo del `.pkg` si existe.
+- Ruleset `solo-owner-push` (`.github/rulesets/`): solo el dueño del repositorio puede crear, actualizar o borrar ramas, y nadie puede hacer force-push.

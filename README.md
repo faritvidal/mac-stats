@@ -210,6 +210,16 @@ El workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) com
 
 **Firmar el `.pkg`.** Con un certificado «Developer ID Installer» en el llavero, `PKG_SIGN_IDENTITY="Developer ID Installer: Nombre (TEAMID)" ./build.sh pkg` lo firma y Gatekeeper deja de bloquearlo (para que no muestre ningún aviso hace falta además notarizarlo con `xcrun notarytool`). El workflow actual publica el `.pkg` sin firmar.
 
+## Contribuir
+
+Las ramas del repositorio están protegidas por el ruleset [`solo-owner-push`](.github/rulesets/solo-owner-push.json): solo el dueño puede crear, actualizar o borrar ramas, y no se permite force-push. Para proponer un cambio, haz un fork y abre un pull request.
+
+El ruleset se aplica en GitHub, no desde este archivo. Si se cambia el JSON, hay que actualizarlo también en el repositorio:
+
+```bash
+gh api -X PUT repos/faritvidal/mac-stats/rulesets/<id> --input .github/rulesets/solo-owner-push.json
+```
+
 ## Estructura del proyecto
 
 | Archivo | Qué es |
@@ -220,6 +230,7 @@ El workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) com
 | `build.sh` | Instala, empaqueta, desinstala y diagnostica. |
 | `packaging/scripts/` | `preinstall` y `postinstall` del `.pkg`. |
 | `.github/workflows/release.yml` | Compila y publica el `.pkg` al subir una etiqueta. |
+| `.github/rulesets/solo-owner-push.json` | Ruleset de GitHub que protege las ramas. |
 | `CHANGELOG.md` | Historial de cambios. |
 
 ## Cambios
