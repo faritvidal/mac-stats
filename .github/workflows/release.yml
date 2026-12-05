@@ -45,6 +45,12 @@ jobs:
         with:
           tool: git-cliff
 
+      - name: Saltar los commits de las ramas
+        # Cada PR entra en el changelog por su commit de merge, que trae el
+        # número del PR. Los commits de la rama no están en la línea
+        # principal: van a .cliffignore (no se sube) y git-cliff los salta.
+        run: comm -23 <(git rev-list HEAD | sort) <(git rev-list --first-parent HEAD | sort) > .cliffignore
+
       - name: ¿Hay algo que publicar?
         id: version
         run: |

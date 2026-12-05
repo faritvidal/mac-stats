@@ -29,6 +29,12 @@ footer = ""
 trim = false
 
 [git]
+# Un PR entra como su commit de merge: «Merge pull request #9 from …» + título
+# pasa a «título ([#9](enlace))». Los commits de la rama se saltan
+# (.cliffignore, lo genera el workflow).
+commit_preprocessors = [
+  { pattern = '(?s)^Merge pull request #(\d+) from \S+\s*\n\s*\n(.+?)\s*$', replace = "${2} ([#${1}](https://github.com/faritvidal/mac-stats/pull/${1}))" },
+]
 conventional_commits = true
 # Los commits sin prefijo (como "Initial commit") también entran, en "Otros".
 filter_unconventional = false

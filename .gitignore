@@ -2,3 +2,5 @@ dist/
 .DS_Store
 *.iconset/
 *.icns
+# Lo genera el workflow de release
+.cliffignore
