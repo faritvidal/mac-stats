@@ -22,6 +22,8 @@ on:
 
 permissions:
   contents: write
+  # changelog_detalle.py lee la descripción de los PRs.
+  pull-requests: read
 
 concurrency:
   group: release
