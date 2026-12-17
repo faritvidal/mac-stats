@@ -70,9 +70,13 @@ jobs:
           echo "next=$next" >> "$GITHUB_OUTPUT"
 
       - name: Info.plist y CHANGELOG.md
+        # git-cliff escribe una línea por PR (su título). changelog_detalle.py
+        # añade debajo los puntos de la descripción del PR (o del cuerpo del
+        # commit); las notas de la release salen de este CHANGELOG.
         if: steps.version.outputs.next != ''
         env:
           NEXT: ${{ steps.version.outputs.next }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           # CFBundleShortVersionString = 1.2.3; CFBundleVersion sube en 1.
           python3 - "${NEXT#v}" <<'EOF'
@@ -89,6 +93,7 @@ jobs:
           EOF
           grep -A1 -E "CFBundle(ShortVersionString|Version)<" Info.plist
           git cliff --unreleased --tag "$NEXT" --prepend CHANGELOG.md
+          python3 .github/scripts/changelog_detalle.py --latest CHANGELOG.md
 
       - name: Commit y tag
         if: steps.version.outputs.next != ''
