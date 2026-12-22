@@ -12,7 +12,7 @@ Para mantenedores. Cada release de GitHub lleva el `.pkg` universal y su `.sha25
 4. Hace commit (`chore(release): vX.Y.Z`), crea la etiqueta y la sube.
 5. Compila el `.pkg` en un runner de macOS y crea el release con las notas de esa versión.
 
-Si no hay commits nuevos desde la última etiqueta, no publica nada. Para que el changelog quede claro, escribe los commits con [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/) (`feat: …`, `fix: …`). Los que no lo siguen aparecen en **Otros**.
+Si no hay commits nuevos desde la última etiqueta, no publica nada. Tampoco si el push solo cambia documentación (los `.md`, `docs/`, `images/`), GitHub Actions (`.github/`) o la configuración de herramientas: el workflow ni arranca (`paths-ignore`) y esos commits salen en la siguiente release que cambie la app. Para que el changelog quede claro, escribe los commits con [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/) (`feat: …`, `fix: …`). Los que no lo siguen aparecen en **Otros**.
 
 Lanzado a mano desde la pestaña **Actions**, el workflow solo compila el `.pkg` y lo deja como artefacto, sin versión nueva ni release. Para probarlo en local: `./build.sh pkg` y `open dist/MacStats-<versión>.pkg`.
 

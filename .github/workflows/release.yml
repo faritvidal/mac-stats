@@ -9,6 +9,8 @@
 #
 # Si no hay commits nuevos desde el último tag, no publica nada. El commit
 # de la versión («chore(release): vX.Y.Z») no vuelve a disparar el workflow.
+# Un push que solo cambia documentación o CI no lanza release:
+# ver paths-ignore.
 #
 # Lanzado a mano desde Actions (workflow_dispatch) solo compila el .pkg y lo
 # sube como artefacto, sin versión nueva ni release: sirve para probarlo.
@@ -18,6 +20,20 @@ name: Release
 on:
   push:
     branches: [main]
+    # Solo hay release si cambia la app. Si el push no toca nada fuera de
+    # estas rutas (documentación, pruebas, CI y configuración de herramientas),
+    # el workflow ni arranca; esos commits salen en la release siguiente que
+    # traiga cambios en la app.
+    paths-ignore:
+      # Documentación
+      - '**.md'
+      - 'docs/**'
+      - 'images/**'
+      - 'LICENSE'
+      # CI y herramientas
+      - '.github/**'
+      - 'cliff.toml'
+      - '.gitignore'
   workflow_dispatch:
 
 permissions:
